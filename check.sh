@@ -12,12 +12,12 @@ check() {
     printf '~~~\n\nКод возврата %s\n\n' "$status" | tee -a "$report"
     return "$status"
 }
-check black --check --diff src tests
+check black --check --diff src tests scripts
 check flake8 src --extend-ignore=CCR001
 check flake8 src --max-cognitive-complexity=7 --select=CCR001
 check pyrefly check
 check vulture src vulture_whitelist.py
 check vulture tests vulture_tests.py
 check bandit -r src
-check bandit -r tests -b evidence/bandit-tests.json
+check python scripts/check_bandit_tests.py
 check pytest -q

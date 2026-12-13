@@ -3,6 +3,7 @@ from unittest.mock import Mock, patch
 import pytest
 
 from ru.hse.OperationResponse import OperationResponse as Response
+from ru.hse.client.AccountManager import AccountManager
 from ru.hse.client.ApiClient import ApiClient
 from ru.hse.client.Client import Client
 
@@ -32,10 +33,43 @@ def test_invalid_response(text):
     assert response.body == text
 
 
-def test_retry():
-    with patch("socket.create_connection", side_effect=OSError) as connect:
-        assert not ApiClient("http://localhost:7000").ping("localhost", 2)
-        assert connect.call_count == 3
+@pytest.mark.parametrize(("exit_code", "reachable"), [(0, True), (1, False)])
+def test_ping_checks_icmp(exit_code, reachable):
+    module = "ru.hse.client.ApiClient"
+    with (
+        patch(f"{module}.which", return_value="/system/bin/ping"),
+        patch(
+            f"{module}.subprocess.run", return_value=Mock(returncode=exit_code)
+        ) as run,
+    ):
+        result = ApiClient("http://localhost:7000").ping("localhost", 2)
+        assert result is reachable
+        run.assert_called_once_with(
+            ["/system/bin/ping", "-c", "1", "localhost"], check=False, timeout=5
+        )
+
+
+def test_ping_rejects_host_starting_with_dash():
+    with patch("ru.hse.client.ApiClient.subprocess.run") as run:
+        client = ApiClient("http://localhost:7000")
+        assert client.ping("-invalid", 0) is False
+        run.assert_not_called()
+
+
+def test_encoded_password_can_be_omitted():
+    assert AccountManager.get_encoded_password() is None
+    assert AccountManager.get_encoded_password("") is None
+    assert AccountManager.get_encoded_password("sample") == "encoded_sample"
+
+
+@pytest.mark.parametrize("keyword", ["amount", "balance"])
+def test_deposit_accepts_both_keyword_names(keyword):
+    with patch("requests.post") as post:
+        post.return_value.text = "0"
+        client = ApiClient("https://example.org")
+        response = client.deposit("user", 0, **{keyword: 5.0})
+        assert response.code == Response.SUCCEED
+        assert post.call_args.kwargs["json"]["amount"] == 5.0
 
 
 @pytest.mark.parametrize("operation", ["deposit", "withdraw"])

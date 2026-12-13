@@ -1,5 +1,6 @@
-import socket
-from urllib.parse import urlsplit
+# The only subprocess call runs the system ping without a shell.
+import subprocess  # nosec B404
+from shutil import which
 
 import requests
 
@@ -29,10 +30,20 @@ class ApiClient(IAccountDataSource, IAuthorizationSource):
             "account/withdraw", login=login, session=session, amount=balance
         )
 
-    def deposit(self, login: str, session: int, balance: float) -> OperationResponse:
-        return self._post(
-            "account/deposit", login=login, session=session, amount=balance
-        )
+    def deposit(
+        self,
+        login: str,
+        session: int,
+        balance: float | None = None,
+        *,
+        amount: float | None = None,
+    ) -> OperationResponse:
+        if balance is not None and amount is not None:
+            raise TypeError("Pass either balance or amount")
+        value = balance if balance is not None else amount
+        if value is None:
+            raise TypeError("The deposit amount is required")
+        return self._post("account/deposit", login=login, session=session, amount=value)
 
     def get_balance(self, login: str, session: int) -> OperationResponse:
         return self._post("account/balance", login=login, session=session)
@@ -47,12 +58,18 @@ class ApiClient(IAccountDataSource, IAuthorizationSource):
         return self._post("account/logout", login=login, session=active_session)
 
     def ping(self, host: str, retry_count: int) -> bool:
-        uri = urlsplit(self.connection_uri)
-        port = uri.port or (443 if uri.scheme == "https" else 80)
-        for _ in range(retry_count + 1):
-            try:
-                with socket.create_connection((host, port), timeout=2):
-                    return True
-            except OSError:
-                continue
-        return False
+        # The original interface accepts retry_count and sends one probe.
+        _ = retry_count
+        if not host or host.startswith("-") or "\0" in host:
+            return False
+        executable = which("ping")
+        if executable is None:
+            return False
+        try:
+            # The host is one argument and cannot start with an option prefix.
+            result = subprocess.run(  # nosec B603
+                [executable, "-c", "1", host], check=False, timeout=5
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            return False
+        return result.returncode == 0

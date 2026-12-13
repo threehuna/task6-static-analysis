@@ -1,17 +1,17 @@
 {
   "errors": [],
-  "generated_at": "2026-12-13T00:00:57Z",
+  "generated_at": "2026-12-13T00:19:47Z",
   "metrics": {
     "_totals": {
-      "CONFIDENCE.HIGH": 154,
+      "CONFIDENCE.HIGH": 159,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 33,
       "CONFIDENCE.UNDEFINED": 0,
       "SEVERITY.HIGH": 0,
-      "SEVERITY.LOW": 187,
+      "SEVERITY.LOW": 192,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 1343,
+      "loc": 1371,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -81,15 +81,15 @@
       "skipped_tests": 0
     },
     "tests/test_regression.py": {
-      "CONFIDENCE.HIGH": 10,
+      "CONFIDENCE.HIGH": 15,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
       "CONFIDENCE.UNDEFINED": 0,
       "SEVERITY.HIGH": 0,
-      "SEVERITY.LOW": 10,
+      "SEVERITY.LOW": 15,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 39,
+      "loc": 67,
       "nosec": 0,
       "skipped_tests": 0
     }
@@ -3892,29 +3892,9 @@
       "test_name": "assert_used"
     },
     {
-      "code": "15     account = client.register(\"user\", \"sample\")\n16     assert account.active_session == 0\n17     assert client.logout(account)\n",
+      "code": "16     account = client.register(\"user\", \"sample\")\n17     assert account.active_session == 0\n18     assert client.logout(account)\n",
       "col_offset": 4,
       "end_col_offset": 38,
-      "filename": "tests/test_regression.py",
-      "issue_confidence": "HIGH",
-      "issue_cwe": {
-        "id": 703,
-        "link": "https://cwe.mitre.org/data/definitions/703.html"
-      },
-      "issue_severity": "LOW",
-      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
-      "line_number": 16,
-      "line_range": [
-        16
-      ],
-      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
-      "test_id": "B101",
-      "test_name": "assert_used"
-    },
-    {
-      "code": "16     assert account.active_session == 0\n17     assert client.logout(account)\n18     auth.logout.assert_called_once_with(\"user\", 0)\n",
-      "col_offset": 4,
-      "end_col_offset": 33,
       "filename": "tests/test_regression.py",
       "issue_confidence": "HIGH",
       "issue_cwe": {
@@ -3932,7 +3912,27 @@
       "test_name": "assert_used"
     },
     {
-      "code": "18     auth.logout.assert_called_once_with(\"user\", 0)\n19     assert not client.get_account_manager().get_exceptions()\n20 \n",
+      "code": "17     assert account.active_session == 0\n18     assert client.logout(account)\n19     auth.logout.assert_called_once_with(\"user\", 0)\n",
+      "col_offset": 4,
+      "end_col_offset": 33,
+      "filename": "tests/test_regression.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 18,
+      "line_range": [
+        18
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "19     auth.logout.assert_called_once_with(\"user\", 0)\n20     assert not client.get_account_manager().get_exceptions()\n21 \n",
       "col_offset": 4,
       "end_col_offset": 60,
       "filename": "tests/test_regression.py",
@@ -3943,38 +3943,18 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
-      "line_number": 19,
+      "line_number": 20,
       "line_range": [
-        19
+        20
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
       "test_id": "B101",
       "test_name": "assert_used"
     },
     {
-      "code": "23     response = Response.from_string(\"4|3|0|1|a|b\")\n24     assert response.to_result_string() == \"4|3|0|1|a|b\"\n25     assert \"a|b\" in str(response)\n",
+      "code": "24     response = Response.from_string(\"4|3|0|1|a|b\")\n25     assert response.to_result_string() == \"4|3|0|1|a|b\"\n26     assert \"a|b\" in str(response)\n",
       "col_offset": 4,
       "end_col_offset": 55,
-      "filename": "tests/test_regression.py",
-      "issue_confidence": "HIGH",
-      "issue_cwe": {
-        "id": 703,
-        "link": "https://cwe.mitre.org/data/definitions/703.html"
-      },
-      "issue_severity": "LOW",
-      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
-      "line_number": 24,
-      "line_range": [
-        24
-      ],
-      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
-      "test_id": "B101",
-      "test_name": "assert_used"
-    },
-    {
-      "code": "24     assert response.to_result_string() == \"4|3|0|1|a|b\"\n25     assert \"a|b\" in str(response)\n26 \n",
-      "col_offset": 4,
-      "end_col_offset": 33,
       "filename": "tests/test_regression.py",
       "issue_confidence": "HIGH",
       "issue_cwe": {
@@ -3992,9 +3972,9 @@
       "test_name": "assert_used"
     },
     {
-      "code": "30     response = Response.from_string(text)\n31     assert response.code == Response.UNDEFINED_ERROR\n32     assert response.body == text\n",
+      "code": "25     assert response.to_result_string() == \"4|3|0|1|a|b\"\n26     assert \"a|b\" in str(response)\n27 \n",
       "col_offset": 4,
-      "end_col_offset": 52,
+      "end_col_offset": 33,
       "filename": "tests/test_regression.py",
       "issue_confidence": "HIGH",
       "issue_cwe": {
@@ -4003,18 +3983,18 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
-      "line_number": 31,
+      "line_number": 26,
       "line_range": [
-        31
+        26
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
       "test_id": "B101",
       "test_name": "assert_used"
     },
     {
-      "code": "31     assert response.code == Response.UNDEFINED_ERROR\n32     assert response.body == text\n33 \n",
+      "code": "31     response = Response.from_string(text)\n32     assert response.code == Response.UNDEFINED_ERROR\n33     assert response.body == text\n",
       "col_offset": 4,
-      "end_col_offset": 32,
+      "end_col_offset": 52,
       "filename": "tests/test_regression.py",
       "issue_confidence": "HIGH",
       "issue_cwe": {
@@ -4032,9 +4012,9 @@
       "test_name": "assert_used"
     },
     {
-      "code": "36     with patch(\"socket.create_connection\", side_effect=OSError) as connect:\n37         assert not ApiClient(\"http://localhost:7000\").ping(\"localhost\", 2)\n38         assert connect.call_count == 3\n",
-      "col_offset": 8,
-      "end_col_offset": 74,
+      "code": "32     assert response.code == Response.UNDEFINED_ERROR\n33     assert response.body == text\n34 \n",
+      "col_offset": 4,
+      "end_col_offset": 32,
       "filename": "tests/test_regression.py",
       "issue_confidence": "HIGH",
       "issue_cwe": {
@@ -4043,38 +4023,18 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
-      "line_number": 37,
+      "line_number": 33,
       "line_range": [
-        37
+        33
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
       "test_id": "B101",
       "test_name": "assert_used"
     },
     {
-      "code": "37         assert not ApiClient(\"http://localhost:7000\").ping(\"localhost\", 2)\n38         assert connect.call_count == 3\n39 \n",
+      "code": "45         result = ApiClient(\"http://localhost:7000\").ping(\"localhost\", 2)\n46         assert result is reachable\n47         run.assert_called_once_with(\n",
       "col_offset": 8,
-      "end_col_offset": 38,
-      "filename": "tests/test_regression.py",
-      "issue_confidence": "HIGH",
-      "issue_cwe": {
-        "id": 703,
-        "link": "https://cwe.mitre.org/data/definitions/703.html"
-      },
-      "issue_severity": "LOW",
-      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
-      "line_number": 38,
-      "line_range": [
-        38
-      ],
-      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
-      "test_id": "B101",
-      "test_name": "assert_used"
-    },
-    {
-      "code": "45         client = ApiClient(\"https://example.org\")\n46         assert getattr(client, operation)(\"user\", 0, 5.0).code == Response.SUCCEED\n47         post.assert_called_once_with(\n",
-      "col_offset": 8,
-      "end_col_offset": 82,
+      "end_col_offset": 34,
       "filename": "tests/test_regression.py",
       "issue_confidence": "HIGH",
       "issue_cwe": {
@@ -4086,6 +4046,146 @@
       "line_number": 46,
       "line_range": [
         46
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "54         client = ApiClient(\"http://localhost:7000\")\n55         assert client.ping(\"-invalid\", 0) is False\n56         run.assert_not_called()\n",
+      "col_offset": 8,
+      "end_col_offset": 50,
+      "filename": "tests/test_regression.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 55,
+      "line_range": [
+        55
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "59 def test_encoded_password_can_be_omitted():\n60     assert AccountManager.get_encoded_password() is None\n61     assert AccountManager.get_encoded_password(\"\") is None\n",
+      "col_offset": 4,
+      "end_col_offset": 56,
+      "filename": "tests/test_regression.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 60,
+      "line_range": [
+        60
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "60     assert AccountManager.get_encoded_password() is None\n61     assert AccountManager.get_encoded_password(\"\") is None\n62     assert AccountManager.get_encoded_password(\"sample\") == \"encoded_sample\"\n",
+      "col_offset": 4,
+      "end_col_offset": 58,
+      "filename": "tests/test_regression.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 61,
+      "line_range": [
+        61
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "61     assert AccountManager.get_encoded_password(\"\") is None\n62     assert AccountManager.get_encoded_password(\"sample\") == \"encoded_sample\"\n63 \n",
+      "col_offset": 4,
+      "end_col_offset": 76,
+      "filename": "tests/test_regression.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 62,
+      "line_range": [
+        62
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "70         response = client.deposit(\"user\", 0, **{keyword: 5.0})\n71         assert response.code == Response.SUCCEED\n72         assert post.call_args.kwargs[\"json\"][\"amount\"] == 5.0\n",
+      "col_offset": 8,
+      "end_col_offset": 48,
+      "filename": "tests/test_regression.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 71,
+      "line_range": [
+        71
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "71         assert response.code == Response.SUCCEED\n72         assert post.call_args.kwargs[\"json\"][\"amount\"] == 5.0\n73 \n",
+      "col_offset": 8,
+      "end_col_offset": 61,
+      "filename": "tests/test_regression.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 72,
+      "line_range": [
+        72
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "79         client = ApiClient(\"https://example.org\")\n80         assert getattr(client, operation)(\"user\", 0, 5.0).code == Response.SUCCEED\n81         post.assert_called_once_with(\n",
+      "col_offset": 8,
+      "end_col_offset": 82,
+      "filename": "tests/test_regression.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 80,
+      "line_range": [
+        80
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
       "test_id": "B101",
